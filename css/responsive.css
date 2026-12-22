@@ -1,0 +1,234 @@
+/* ==========================================================================
+   DOUBT2QUEST — Responsive Breakpoints (css/responsive.css)
+   Desktop · Laptop · Tablet · Mobile (zero horizontal overflow)
+   ========================================================================== */
+
+@media (max-width: 1220px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 1.15rem;
+  }
+
+  .bento-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-card--anchor {
+    grid-column: span 2;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .topbar-search {
+    width: 185px;
+  }
+}
+
+@media (max-width: 960px) {
+  /* Landing Navbar */
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .hero__aside {
+    justify-self: start;
+    max-width: 560px;
+  }
+
+  .hero__squiggle {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1rem;
+  }
+
+  .stat-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .split-feature,
+  .tool-panel,
+  .cta-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .split-feature--reverse .split-feature__media {
+    order: 0;
+  }
+
+  .journey-steps,
+  .quests-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-mobile-brand {
+    display: block;
+  }
+
+  /* Dashboard Mobile / Tablet Slide-out Sidebar */
+  .app-shell,
+  .app-shell.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(278px, 84vw);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.is-mobile-open .app-sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.is-collapsed .sidebar-brand__text,
+  .app-shell.is-collapsed .sidebar-group__label,
+  .app-shell.is-collapsed .sidebar-link__text,
+  .app-shell.is-collapsed .sidebar-profile__info {
+    display: block;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  .topbar-mobile-btn {
+    display: inline-flex;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .welcome-banner,
+  .grid-asym,
+  .grid-asym-rev,
+  .grid-3,
+  .kmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner__art {
+    max-height: 150px;
+    justify-self: start;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-pad-y: 3.25rem;
+  }
+
+  .navbar {
+    min-height: 66px;
+  }
+
+  .hero__doodle-burst {
+    display: none;
+  }
+
+  .hero__cta-row {
+    width: 100%;
+  }
+
+  .hero__cta-row .btn {
+    flex: 1 1 auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-item::after {
+    display: none;
+  }
+
+  .bento-features,
+  .journey-steps,
+  .quests-grid,
+  .testimonials-grid,
+  .form-row,
+  .footer-grid,
+  .grid-2,
+  .grid-4,
+  .kpi-grid,
+  .kpi-grid--4,
+  .explain-grid,
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-card--anchor {
+    grid-column: span 1;
+  }
+
+  .tools-tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cta-banner {
+    text-align: left;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth-panel {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .topbar-xp {
+    display: none;
+  }
+
+  .list-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

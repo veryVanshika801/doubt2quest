@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ask a Doubt — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="doubt" data-title="Ask a Doubt">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">AI <span class="accent-word accent-word--yellow">Doubt</span> Solver</h1>
+              <p class="page-hero__sub">Submit any question to receive a structured 7-part explanation powered by Google Gemini via Python FastAPI.</p>
+            </div>
+          </div>
+
+          <div class="demo-banner">
+            <span><strong>API Status:</strong> Live Gemini explanations require the local FastAPI backend (Phase 5). Previous doubts below are clearly marked sample entries.</span>
+          </div>
+
+          <div class="grid-asym">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom: 1rem;">Ask Your Question</h2>
+              <form id="doubt-form" class="form-stack" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="doubt-subject" class="form-label">Subject</label>
+                    <select id="doubt-subject" class="form-select">
+                      <option>Mathematics</option>
+                      <option>Physics</option>
+                      <option>Chemistry</option>
+                      <option>Biology</option>
+                      <option>Computer Science</option>
+                      <option>Economics</option>
+                      <option>History</option>
+                      <option>English</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="doubt-difficulty" class="form-label">Difficulty</label>
+                    <select id="doubt-difficulty" class="form-select">
+                      <option value="beginner">Beginner</option>
+                      <option value="intermediate" selected>Intermediate</option>
+                      <option value="advanced">Advanced</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="doubt-question" class="form-label">Your Doubt</label>
+                  <textarea id="doubt-question" class="form-textarea" rows="4" placeholder="Example: Why do buffer solutions resist sudden changes in pH?"></textarea>
+                  <span class="form-error" id="doubt-error"></span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                  <button type="submit" class="btn btn--dark" id="doubt-submit">Ask AI</button>
+                  <button type="button" class="btn btn--outline" id="doubt-sample-btn">Load Sample Layout</button>
+                </div>
+              </form>
+
+              <div id="doubt-alert" class="alert alert--info" hidden style="margin-top: 1rem;">
+                <span id="doubt-alert-text"></span>
+              </div>
+
+              <!-- 7-Part Explanation Workspace -->
+              <div id="doubt-result" style="margin-top: 1.5rem;" hidden>
+                <div class="card-head">
+                  <h3 class="card-title" id="doubt-result-title">7-Part Explanation</h3>
+                  <span class="status-text status-text--med" id="doubt-result-badge">Sample preview</span>
+                </div>
+                <div class="explain-grid" id="doubt-explain-grid"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:1.1rem;">
+                  <button type="button" class="btn btn--yellow btn--sm" data-convert="quiz">Convert to Quiz</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-convert="flashcards">Create Flashcards</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-convert="quest">Turn into Quest</button>
+                  <button type="button" class="btn btn--ghost btn--sm" data-convert="save">Save Explanation</button>
+                </div>
+
+                <!-- Follow-up Thread -->
+                <div style="margin-top:1.35rem;padding-top:1.15rem;border-top:1px solid var(--color-border);">
+                  <h4 style="font-size:0.92rem;margin-bottom:0.65rem;">Ask a Follow-Up Question</h4>
+                  <form id="followup-form" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                    <input type="text" id="followup-input" class="form-input" style="flex:1;min-width:220px;" placeholder="Ask for a simpler analogy or extra example..." />
+                    <button type="submit" class="btn btn--dark btn--sm">Send Follow-Up</button>
+                  </form>
+                  <div id="followup-thread" class="stack-list" style="margin-top:0.8rem;"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Previous Doubts</h2>
+                <span class="text-muted" style="font-size:0.78rem;">Demo history</span>
+              </div>
+              <div class="stack-list" id="previous-doubts-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/doubt.js" defer></script>
+  </body>
+</html>

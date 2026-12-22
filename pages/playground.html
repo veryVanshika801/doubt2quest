@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playground — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="playground" data-title="Playground">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Practice <span class="accent-word accent-word--dark">Playground</span></h1>
+              <p class="page-hero__sub">Write solutions, inspect sample test cases, reveal hints, and review walkthroughs safely without server-side code execution.</p>
+            </div>
+            <select id="pg-language" class="form-select" style="width:auto;min-width:160px;">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+
+          <div class="demo-banner">
+            <span><strong>Safe Practice Mode:</strong> Arbitrary user code is never executed on the application server. Use Check Walkthrough &amp; Hints to study each problem.</span>
+          </div>
+
+          <div class="grid-asym-rev">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.85rem;">Practice Problems</h2>
+              <div class="stack-list" id="pg-problems-list"></div>
+              <div class="explain-block" style="margin-top:1rem;">
+                <h4 id="pg-problem-title">Select a problem</h4>
+                <p id="pg-problem-desc"></p>
+                <p style="margin-top:0.55rem;font-family:var(--font-mono);font-size:0.8rem;" id="pg-sample-io"></p>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" id="pg-hint-btn" style="margin-top:0.85rem;">Show Hint</button>
+              <div id="pg-hint-box" class="alert alert--info" hidden style="margin-top:0.75rem;"></div>
+            </section>
+
+            <section class="surface-card" style="display:flex;flex-direction:column;gap:0.9rem;">
+              <div class="card-head" style="margin-bottom:0;">
+                <h2 class="card-title">Code Editor</h2>
+                <div style="display:flex;gap:0.5rem;">
+                  <button type="button" class="btn btn--ghost btn--sm" id="pg-reset-btn">Reset</button>
+                  <button type="button" class="btn btn--yellow btn--sm" id="pg-check-btn">Review Solution</button>
+                </div>
+              </div>
+              <textarea id="pg-editor" class="code-editor" spellcheck="false" aria-label="Code editor"></textarea>
+              <div>
+                <div class="meta-line" style="margin-bottom:0.4rem;"><strong>Output &amp; Review Panel</strong></div>
+                <div class="output-console" id="pg-output">Select a problem, draft your solution, and click "Review Solution" to inspect sample test cases and logic guidance.</div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/playground.js" defer></script>
+  </body>
+</html>

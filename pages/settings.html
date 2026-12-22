@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="settings" data-title="Settings">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Account <span class="accent-word accent-word--yellow">Settings</span></h1>
+              <p class="page-hero__sub">Update your profile details, learning preferences, notifications, password, and session controls.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:1rem;">Profile Details</h2>
+              <form id="settings-profile-form" class="form-stack">
+                <div class="form-field">
+                  <label for="set-name" class="form-label">Full name</label>
+                  <input id="set-name" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="set-email" class="form-label">Email address</label>
+                  <input id="set-email" type="email" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="set-level" class="form-label">Learning level</label>
+                  <select id="set-level" class="form-select">
+                    <option value="high_school">High School</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="postgraduate">Postgraduate</option>
+                    <option value="self_paced">Self-Paced Learner</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--dark">Save Profile Preferences</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:1rem;">Change Password</h2>
+              <form id="settings-password-form" class="form-stack">
+                <div class="form-field">
+                  <label for="set-current-password" class="form-label">Current password</label>
+                  <input id="set-current-password" type="password" class="form-input" placeholder="Enter current password" />
+                </div>
+                <div class="form-field">
+                  <label for="set-new-password" class="form-label">New password</label>
+                  <input id="set-new-password" type="password" class="form-input" placeholder="Minimum 8 characters" />
+                </div>
+                <div class="form-field">
+                  <label for="set-confirm-password" class="form-label">Confirm new password</label>
+                  <input id="set-confirm-password" type="password" class="form-input" placeholder="Re-enter new password" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--outline">Update Password</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.5rem;">Learning &amp; Notification Preferences</h2>
+              <div class="switch-row">
+                <div><strong>Daily Quest Reminder</strong><div class="text-muted" style="font-size:0.82rem;">Show a daily prompt to keep your streak alive.</div></div>
+                <label class="toggle-switch"><input type="checkbox" checked data-pref-toggle="Daily Quest Reminder" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="switch-row">
+                <div><strong>Weak Topic Alerts</strong><div class="text-muted" style="font-size:0.82rem;">Highlight topics where quiz accuracy drops below 60%.</div></div>
+                <label class="toggle-switch"><input type="checkbox" checked data-pref-toggle="Weak Topic Alerts" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="switch-row">
+                <div><strong>Weekly Progress Digest</strong><div class="text-muted" style="font-size:0.82rem;">Summarize XP, quizzes, and doubts solved each Sunday.</div></div>
+                <label class="toggle-switch"><input type="checkbox" data-pref-toggle="Weekly Progress Digest" /><span class="toggle-slider"></span></label>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.65rem;">Session &amp; Account</h2>
+              <p class="text-muted" style="font-size:0.9rem;margin-bottom:1.15rem;">
+                Signing out clears your stored JWT token and returns you to the login screen. Backend account deletion endpoints are planned in Phase 4.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="button" class="btn btn--dark" id="settings-logout-btn">Log Out</button>
+                <a href="../index.html" class="btn btn--outline">Back to Landing Page</a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

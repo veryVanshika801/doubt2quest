@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="analytics" data-title="Analytics">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Learning <span class="accent-word accent-word--yellow">Analytics</span></h1>
+              <p class="page-hero__sub">Track weekly study activity, monthly trends, quiz accuracy, and topic-wise improvement.</p>
+            </div>
+            <div class="filter-bar" id="analytics-range">
+              <button type="button" class="filter-btn is-active" data-range="week">This Week</button>
+              <button type="button" class="filter-btn" data-range="month">This Month</button>
+            </div>
+          </div>
+
+          <div class="demo-banner">
+            <span><strong>Demonstration Data:</strong> Metrics reflect sample learning logs until Phase 7 wires live SQLite aggregations.</span>
+          </div>
+
+          <div class="kpi-grid kpi-grid--4" id="analytics-kpis"></div>
+
+          <div class="grid-asym">
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Study Activity</h2>
+                <span class="text-muted" id="analytics-chart-sub" style="font-size:0.8rem;">Minutes per day</span>
+              </div>
+              <div class="bar-chart" id="analytics-bar-chart"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Topic-Wise Quiz Scores</h2>
+                <span class="text-muted" style="font-size:0.8rem;">Average %</span>
+              </div>
+              <div class="stack-list" id="analytics-topic-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/analytics.js" defer></script>
+  </body>
+</html>

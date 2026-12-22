@@ -1,0 +1,247 @@
+/* ==========================================================================
+   DOUBT2QUEST — Design System Tokens & Base Styles (css/style.css)
+   Visual Identity: Warm Golden Yellow, Soft Cream, Deep Charcoal Ink
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-yellow: #FFC45E;
+  --color-yellow-soft: #FFD98F;
+  --color-orange: #F4A93B;
+  --color-cream: #FFF8E9;
+  --color-ink: #191919;
+  --color-ink-soft: #2A2A2A;
+  --color-ink-muted: #4A4A4A;
+  --color-white: #FFFFFF;
+  --color-surface: #F5F5F5;
+  --color-muted: #777777;
+  --color-border: rgba(25, 25, 25, 0.10);
+  --color-border-strong: rgba(25, 25, 25, 0.22);
+  --color-border-light: rgba(255, 255, 255, 0.14);
+
+  /* Semantic Status (always paired with text/icon labels) */
+  --color-success: #1B7F4B;
+  --color-success-bg: #EAF6EF;
+  --color-warning: #B5690A;
+  --color-warning-bg: #FFF3DE;
+  --color-danger: #C0352B;
+  --color-danger-bg: #FDECEB;
+  --color-info: #1E5AA8;
+  --color-info-bg: #EAF2FC;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-accent: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scale */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 3vw, 2.5rem);
+  --section-pad-y: clamp(4rem, 7vw, 6.25rem);
+
+  /* Radius Scale */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Single-level Subtle Elevation */
+  --shadow-sm: 0 2px 10px rgba(25, 25, 25, 0.05);
+  --shadow-md: 0 12px 32px rgba(25, 25, 25, 0.08);
+  --shadow-lg: 0 20px 50px rgba(25, 25, 25, 0.12);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms var(--ease-smooth);
+  --t-med: 220ms var(--ease-smooth);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-yellow);
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.display-xl {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+
+.display-lg {
+  font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.display-md {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Dribbble-Inspired Italic Accent Enclosures */
+.accent-word {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  padding: 0.06em 0.34em 0.14em;
+  border-radius: var(--radius-pill);
+  vertical-align: baseline;
+}
+
+.accent-word--dark {
+  background-color: var(--color-ink);
+  color: var(--color-yellow);
+}
+
+.accent-word--yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+}
+
+.accent-word--yellow-outline {
+  background-color: transparent;
+  color: var(--color-yellow);
+  border: 1.5px solid var(--color-yellow);
+}
+
+/* Container & Layout */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Subtle Scroll Reveal (compositor-only, zero-latency fallback via JS) */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms var(--ease-smooth), transform 420ms var(--ease-smooth);
+}
+
+.reveal.is-waiting {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal.is-waiting {
+    opacity: 1;
+    transform: none;
+  }
+}
