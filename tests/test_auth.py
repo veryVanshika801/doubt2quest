@@ -134,6 +134,27 @@ def test_login_valid_and_generic_invalid_errors(client):
     assert missing.status_code == 422
 
 
+def test_demo_login_creates_and_reuses_demo_student(client):
+    tc, SessionLocal = client
+
+    first = tc.post("/api/auth/demo-login", json={})
+    assert first.status_code == 200
+    first_body = first.json()
+    assert first_body["user"]["email"] == "demo@doubt2quest.com"
+    assert first_body["user"]["full_name"] == "Demo Student"
+    assert first_body["access_token"]
+
+    second = tc.post("/api/auth/demo-login", json={})
+    assert second.status_code == 200
+    assert second.json()["user"]["id"] == first_body["user"]["id"]
+
+    with SessionLocal() as db:
+        demo_users = db.query(User).filter(User.email == "demo@doubt2quest.com").all()
+        assert len(demo_users) == 1
+        assert demo_users[0].progress is not None
+        assert demo_users[0].progress.total_xp == 1240
+
+
 # --- JWT TESTS ---
 def test_jwt_valid_invalid_expired_and_missing(client):
     tc, _ = client

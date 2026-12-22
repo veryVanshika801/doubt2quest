@@ -42,3 +42,10 @@ If you serve the frontend on a port other than 5500, add it to `CORS_ORIGINS` in
 
 Run tests from the project root with `pytest` (config in `pytest.ini`).
 
+
+
+## Demo Login
+
+On `login.html`, choose **Explore with Demo Account**. The backend creates or reuses
+`demo@doubt2quest.com` and returns a normal JWT session. This shared demo endpoint is
+available only when `APP_ENV` is not `production`; it is intentionally disabled in production.

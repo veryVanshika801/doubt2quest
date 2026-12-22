@@ -198,6 +198,60 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
     return _build_token_response(user, remember_me=payload.remember_me)
 
 
+@router.post(
+    "/demo-login",
+    response_model=TokenResponse,
+    summary="Open the shared demo student account (development only)",
+)
+def demo_login(db: Session = Depends(get_db)) -> TokenResponse:
+    """
+    Create or reuse a shared demo student and issue a normal JWT.
+    This endpoint is deliberately disabled in production.
+    """
+    settings = get_settings()
+    if settings.is_production:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Demo access is not available.",
+        )
+
+    demo_email = "demo@doubt2quest.com"
+    user = db.query(User).filter(User.email == demo_email).first()
+
+    if user is None:
+        user = User(
+            full_name="Demo Student",
+            email=demo_email,
+            # This account is entered through the demo endpoint, not password login.
+            password_hash=hash_password("DemoAccountOnly@2026"),
+            learning_level="undergraduate",
+            preferred_subjects=["Mathematics", "Computer Science", "Physics"],
+            is_active=True,
+            token_version=0,
+        )
+        db.add(user)
+        db.flush()
+        db.add(
+            UserProgress(
+                user_id=user.id,
+                total_xp=1240,
+                level=4,
+                current_streak=6,
+                best_streak=8,
+            )
+        )
+        db.commit()
+        db.refresh(user)
+
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="The demo account is currently unavailable.",
+        )
+
+    return _build_token_response(user, remember_me=False)
+
+
 @router.get(
     "/me",
     response_model=UserResponse,

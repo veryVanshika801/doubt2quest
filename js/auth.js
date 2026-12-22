@@ -242,6 +242,38 @@
     });
   }
 
+  /* Demo Login Handler */
+  function initDemoLogin() {
+    const button = document.getElementById("demo-login");
+    if (!button) return;
+
+    button.addEventListener("click", async () => {
+      hideAlert("login-alert");
+      setButtonLoading(button, true, "Opening demo...", "Explore with Demo Account");
+
+      try {
+        const data = await window.D2Q.apiFetch("/api/auth/demo-login", {
+          method: "POST",
+          body: JSON.stringify({}),
+        });
+
+        window.D2Q.setSession(data.access_token, data.user, false);
+        window.D2Q.showToast("Demo account ready. Welcome to DOUBT2QUEST!", "success");
+        window.setTimeout(() => {
+          window.location.href = "pages/dashboard.html";
+        }, 450);
+      } catch (err) {
+        showAlert(
+          "login-alert",
+          "login-alert-text",
+          err.message || "Demo login could not be started. Make sure the backend is running.",
+          "error"
+        );
+        setButtonLoading(button, false, "Opening demo...", "Explore with Demo Account");
+      }
+    });
+  }
+
   /* Signup Form Handler */
   function initSignupForm() {
     const form = document.getElementById("signup-form");
@@ -354,6 +386,7 @@
     initSubjectSelector();
     initForgotModal();
     initLoginForm();
+    initDemoLogin();
     initSignupForm();
   });
 })();
