@@ -1,4 +1,4 @@
-```python
+
 """Secure authentication and user profile routes for DOUBT2QUEST."""
 
 from __future__ import annotations
@@ -393,4 +393,3 @@ def forgot_password(_payload: ForgotPasswordRequest) -> MessageResponse:
             "reset tokens before enabling self-service password resets in production."
         ),
     )
-```
