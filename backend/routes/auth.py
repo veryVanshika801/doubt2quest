@@ -1,7 +1,9 @@
+```python
 """Secure authentication and user profile routes for DOUBT2QUEST."""
 
 from __future__ import annotations
 
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -12,10 +14,11 @@ from passlib.context import CryptContext
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from config import get_settings
-from database.connection import get_db
-from database.models import User, UserProgress
-from schemas.auth_schema import (
+from backend.config import get_settings
+from backend.database.connection import get_db
+from backend.database.models import User, UserProgress
+from backend.services.progress_service import level_for_xp
+from backend.schemas.auth_schema import (
     ChangePasswordRequest,
     ForgotPasswordRequest,
     LoginRequest,
@@ -222,8 +225,9 @@ def demo_login(db: Session = Depends(get_db)) -> TokenResponse:
         user = User(
             full_name="Demo Student",
             email=demo_email,
-            # This account is entered through the demo endpoint, not password login.
-            password_hash=hash_password("DemoAccountOnly@2026"),
+            # Entered only through the demo endpoint: the password is random and never shown,
+            # so nobody can sign in to the shared demo account with a known password.
+            password_hash=hash_password(secrets.token_urlsafe(24)),
             learning_level="undergraduate",
             preferred_subjects=["Mathematics", "Computer Science", "Physics"],
             is_active=True,
@@ -235,7 +239,7 @@ def demo_login(db: Session = Depends(get_db)) -> TokenResponse:
             UserProgress(
                 user_id=user.id,
                 total_xp=1240,
-                level=4,
+                level=level_for_xp(1240),
                 current_streak=6,
                 best_streak=8,
             )
@@ -389,3 +393,4 @@ def forgot_password(_payload: ForgotPasswordRequest) -> MessageResponse:
             "reset tokens before enabling self-service password resets in production."
         ),
     )
+```

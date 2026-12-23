@@ -8,7 +8,7 @@ from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-from config import get_settings
+from backend.config import get_settings
 
 settings = get_settings()
 DATABASE_URL = settings.resolved_database_url
@@ -57,7 +57,7 @@ def get_db() -> Generator[Session, None, None]:
 def init_db() -> None:
     """Import all ORM models and create missing database tables."""
     # Ensure models are registered on Base.metadata before create_all.
-    from database import models  # noqa: F401
+    from backend.database import models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
 

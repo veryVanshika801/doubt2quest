@@ -1,11 +1,58 @@
-# DOUBT2QUEST — fixes applied
+# DOUBT2QUEST — Fixes Applied
 
-**Removed (unused AI Studio React scaffold):** package.json, vite.config.ts, tsconfig.json, src/, public/, .aistudio/, root .env.example, metadata.json, duplicate images.
+## Removed unused AI Studio React scaffold
 
-**Backend/tests:** pytest.ini + backend/__init__.py (bare `pytest` works); tests no longer touch the real DB; FK pragma bound to this engine only; weak JWT secret rejected in production; 500 handler moved into middleware so CORS headers survive; login timing no longer reveals which emails exist.
+- Removed `package.json`, `vite.config.ts`, `tsconfig.json`, `src/`, `public/`, `.aistudio/`, root `.env.example`, `metadata.json`, and duplicate images.
 
-**Frontend:** local-date helper (fixes IST/UTC planner + daily-quest bug); planner week view + corrupt-storage safety; daily quest steps persist; confidence slider works; syllabus keeps collapsed chapters; flashcard Save keeps flip; quiz difficulty values match API + unanswered warning; revision "Low" colour; quest no repeat XP toast; doubt form loading state + 45 s timeout; notification toggles save to /api/auth/me; shell refresh without stacking listeners; escapeHtml covers '; login/signup validation fixes; signup no pre-selected subjects; fake XP labelled "(demo)".
+## Backend and Tests
 
-**Project:** .gitignore now excludes DB, uploads, venv, pycache; README rewritten with accurate run steps.
+- Added `pytest.ini` and `backend/__init__.py` so bare `pytest` works.
+- Updated tests so they no longer touch the real database.
+- Scoped the SQLite foreign-key pragma to the correct database engine.
+- Rejected weak JWT secrets in production.
+- Moved the 500 error handler into middleware so CORS headers survive.
+- Improved login timing so it does not reveal whether an email exists.
 
-- **Authentication follow-up:** Added a backend-issued one-click demo session (`/api/auth/demo-login`), login-page demo button, development-only demo account creation/reuse, regression test, and corrected README backend startup instructions to run from `backend/`.
+## Frontend
+
+- Added a local-date helper to fix IST/UTC planner and daily-quest bugs.
+- Added planner week view and corrupt-storage safety.
+- Made daily quest steps persistent.
+- Fixed the confidence slider.
+- Preserved collapsed syllabus chapters.
+- Fixed flashcard Save so the card stays flipped.
+- Matched quiz difficulty values with the API and added an unanswered-question warning.
+- Fixed the revision "Low" colour.
+- Prevented duplicate XP notifications for repeated quests.
+- Added doubt-form loading state and a 45-second timeout.
+- Saved notification toggles through `/api/auth/me`.
+- Fixed shell refresh without stacking event listeners.
+- Expanded `escapeHtml` to cover semicolons.
+- Fixed login and signup validation.
+- Removed pre-selected signup subjects.
+- Labelled demo XP as "(demo)".
+
+## Project Configuration
+
+- Updated `.gitignore` to exclude the database, uploads, virtual environments, and Python cache files.
+- Rewrote the README with accurate setup and run instructions.
+
+## Authentication Follow-up
+
+- Added a backend-issued one-click demo session through `/api/auth/demo-login`.
+- Added a demo button to the login page.
+- Added development-only demo account creation and reuse.
+- Added a regression test for demo login.
+
+## Phase 5 Review Fixes
+
+- **Project hygiene:** Removed `node_modules`, `.venv`, `__MACOSX`, regenerated AI Studio React scaffold, `backend/.env`, and local SQLite database from the shipped ZIP (275 MB → approximately 2.7 MB). Keep your own `.env` and database locally.
+- **Gemini timeouts:** Disabled retries for Gemini timeouts to prevent requests from exceeding the browser's 45-second limit and creating duplicate doubts or XP.
+- **Prompt hardening:** Strip delimiter tags from student input and delimit follow-up context.
+- **Placeholder API keys:** Detect placeholder values such as `your_...`, `paste...`, and `replace...` as unconfigured. Production JWT validation also rejects placeholder secrets.
+- **Demo account security:** Generate a random, unknown demo password instead of using a public hard-coded password. Seed the demo level using the shared XP rule.
+- **Level calculation:** Unified the level formula in `services/progress_service.py` at 375 XP per level, matching the dashboard (1,240 XP = Level 4, 260 XP remaining).
+- **Doubt search:** Escape `%` and `_` in search queries.
+- **Doubt interface:** Prevent the badge from saying "Saved" for unsaved doubts, change the history label to "N doubts", and clear expired sessions with a clear message.
+- **Tests:** Updated `test_doubts.py` so it does not touch the real database. Added tests for retry rules, tag stripping, level calculation, demo login in production, and demo password security.
+- **Login styling:** Added `.auth-demo-divider` CSS for the login page's "OR" divider.

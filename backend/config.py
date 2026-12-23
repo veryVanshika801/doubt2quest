@@ -53,8 +53,13 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _reject_weak_secret_in_production(self) -> "Settings":
-        if self.app_env.lower() == "production" and len(self.jwt_secret_key) < 32:
-            raise ValueError("Set a strong JWT_SECRET_KEY (32+ characters) when APP_ENV=production.")
+        if self.app_env.lower() == "production":
+            secret = self.jwt_secret_key.strip().lower()
+            placeholder = secret.startswith(("replace", "dev-only", "change", "your", "secret"))
+            if len(secret) < 32 or placeholder:
+                raise ValueError(
+                    "Set a strong, unique JWT_SECRET_KEY (32+ chars, not a placeholder) when APP_ENV=production."
+                )
         return self
 
     @property

@@ -7,18 +7,19 @@ DOUBT2QUEST transforms students' doubts into personalised learning journeys:
 ## Technology Stack
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (Fetch API, Responsive CSS)
-- **Backend**: Python, FastAPI, Uvicorn *(planned in Phases 3–8)*
-- **Database**: SQLite with SQLAlchemy *(planned in Phase 3)*
-- **Validation**: Pydantic *(planned in Phase 3)*
-- **AI**: Google Gemini API via server-side Python backend *(planned in Phase 5)*
-- **Testing**: Pytest + FastAPI Swagger Docs *(planned in Phase 9)*
+- **Backend**: Python 3.11+, FastAPI, Uvicorn
+- **Database**: SQLite with SQLAlchemy
+- **Validation**: Pydantic
+- **AI**: Google Gemini API via the server-side Python backend (key never reaches the browser)
+- **Testing**: Pytest + FastAPI Swagger Docs (`/docs`)
 
 ## Phase Status
 
 - **Phase 1 (Complete)**: Design system, landing page, login/signup, shared JS helpers, illustrations.
 - **Phase 2 (Complete)**: Student dashboard and all 18 `pages/*.html` views, running on clearly labelled demo data.
 - **Phases 3–4 (Complete)**: FastAPI app, SQLite models (22 tables), JWT auth routes (`/api/auth/*`), auth tests.
-- **Phases 5–10 (Planned)**: Gemini doubt solver, quests, quizzes, flashcards, revision, PDF learning, planner, syllabus, library.
+- **Phase 5 (Complete)**: Gemini 7-part doubt solver (`/api/doubts/*`): submit, history, follow-ups, save/bookmark, delete, XP + streak, demo login.
+- **Phases 6–10 (Planned)**: progress API, quizzes, flashcards, quests, revision, analytics, PDF learning, planner, syllabus, library.
 
 ## Run the Prototype (frontend only — no install needed)
 
@@ -33,15 +34,21 @@ DOUBT2QUEST transforms students' doubts into personalised learning journeys:
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r backend/requirements.txt
-cp backend/.env.example backend/.env      # set JWT_SECRET_KEY (and GEMINI_API_KEY later)
+cp backend/.env.example backend/.env      # set JWT_SECRET_KEY and GEMINI_API_KEY (key from Google AI Studio)
 uvicorn backend.main:app --reload --port 8000
 ```
 
 Then use `login.html` / `signup.html` from Live Server. API docs: http://127.0.0.1:8000/docs.
 If you serve the frontend on a port other than 5500, add it to `CORS_ORIGINS` in `backend/.env`.
 
-Run tests from the project root with `pytest` (config in `pytest.ini`).
+Always start `uvicorn` and `pytest` from the **project root** (not from inside `backend/`).
+Use **Python 3.11 or newer** (3.9 is end-of-life). Never commit `backend/.env` or share your Gemini key.
 
+<<<<<<< HEAD
+=======
+Run tests with `pytest` (config in `pytest.ini`). Tests stub Gemini, so no key or network is needed.
+
+>>>>>>> e8f20d5 (Fix authentication and integrate AI doubt solver)
 
 
 ## Demo Login

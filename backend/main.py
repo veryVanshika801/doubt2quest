@@ -10,8 +10,9 @@ from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from config import get_settings
-from database.connection import check_db_connection, init_db
+from backend.config import get_settings
+
+from backend.database.connection import check_db_connection, init_db
 
 logger = logging.getLogger("doubt2quest")
 logging.basicConfig(
@@ -23,15 +24,15 @@ settings = get_settings()
 
 # Planned API router prefixes (mounted automatically as Phases 4–8 implement each module).
 PLANNED_ROUTER_SPECS = (
-    ("routes.auth", "/api/auth", "Authentication"),
-    ("routes.doubts", "/api/doubts", "Doubts"),
-    ("routes.quests", "/api/quests", "Quests"),
-    ("routes.quizzes", "/api/quizzes", "Quizzes"),
-    ("routes.flashcards", "/api/flashcards", "Flashcards"),
-    ("routes.pdf", "/api/pdf", "PDF Learning"),
-    ("routes.planner", "/api/planner", "Study Planner"),
-    ("routes.progress", "/api/progress", "Progress & Analytics"),
-    ("routes.syllabus", "/api/syllabus", "Syllabus & Library"),
+    ("backend.routes.auth", "/api/auth", "Authentication"),
+    ("backend.routes.doubts", "/api/doubts", "Doubts"),
+    ("backend.routes.quests", "/api/quests", "Quests"),
+    ("backend.routes.quizzes", "/api/quizzes", "Quizzes"),
+    ("backend.routes.flashcards", "/api/flashcards", "Flashcards"),
+    ("backend.routes.pdf", "/api/pdf", "PDF Learning"),
+    ("backend.routes.planner", "/api/planner", "Study Planner"),
+    ("backend.routes.progress", "/api/progress", "Progress & Analytics"),
+    ("backend.routes.syllabus", "/api/syllabus", "Syllabus & Library"),
 )
 
 

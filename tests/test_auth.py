@@ -272,3 +272,18 @@ def test_forgot_password_does_not_enumerate_emails(client):
     assert known.status_code == 200
     assert unknown.status_code == 200
     assert known.json()["message"] == unknown.json()["message"]
+
+
+def test_demo_login_is_disabled_in_production(client, monkeypatch):
+    from types import SimpleNamespace
+
+    tc, _ = client
+    monkeypatch.setattr("backend.routes.auth.get_settings", lambda: SimpleNamespace(is_production=True))
+    assert tc.post("/api/auth/demo-login", json={}).status_code == 404
+
+
+def test_demo_account_cannot_be_entered_with_a_known_password(client):
+    tc, _ = client
+    assert tc.post("/api/auth/demo-login", json={}).status_code == 200
+    res = tc.post("/api/auth/login", json={"email": "demo@doubt2quest.com", "password": "DemoAccountOnly@2026"})
+    assert res.status_code == 401

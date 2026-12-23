@@ -25,8 +25,8 @@
             </div>
           </div>
 
-          <div class="demo-banner">
-            <span><strong>API Status:</strong> Live Gemini explanations require the local FastAPI backend (Phase 5). Previous doubts below are clearly marked sample entries.</span>
+          <div class="demo-banner" id="doubt-status-banner">
+            <span id="doubt-status-text"><strong>Gemini AI Solver:</strong> Sign in with the FastAPI backend running and <code>GEMINI_API_KEY</code> set in <code>backend/.env</code> for live 7-part explanations, follow-ups, and saved history.</span>
           </div>
 
           <div class="grid-asym">
@@ -100,7 +100,7 @@
             <section class="surface-card">
               <div class="card-head">
                 <h2 class="card-title">Previous Doubts</h2>
-                <span class="text-muted" style="font-size:0.78rem;">Demo history</span>
+                <span class="text-muted" id="doubt-history-label" style="font-size:0.78rem;">Demo history</span>
               </div>
               <div class="stack-list" id="previous-doubts-list"></div>
             </section>
